@@ -43,7 +43,8 @@ for (const l of linhas) {
   doSistema.set(id, { unidade: IGUAIS[bruta] ?? bruta, quebrado: !/,0+$/.test(l[C.qtd].trim()) })
 }
 const porCodigo = new Map(
-  JSON.parse(ler(arqProdutos)).map((p) => [
+  // Cadastro duplicado no sistema antigo: vale o que está no relatório de saldo.
+  JSON.parse(ler(arqProdutos)).filter((p) => doSistema.has(p.id_produto_int.trim())).map((p) => [
     p.tx_codigo_personalizado.replace(/\s+/g, " ").trim().toUpperCase() + "|" + p.descricao.replace(/\s+/g, " ").trim(),
     doSistema.get(p.id_produto_int.trim()),
   ])
