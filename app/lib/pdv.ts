@@ -354,6 +354,7 @@ export function buscarProdutos<T extends Buscavel>(
   const termos = paraBusca(termo).split(/\s+/).filter(Boolean)
   if (termos.length === 0) return []
 
+  const termoInteiro = paraBusca(termo)
   const encontrados: { produto: T; peso: number }[] = []
 
   for (const entrada of indice) {
@@ -363,10 +364,13 @@ export function buscarProdutos<T extends Buscavel>(
         (LETRA_E_NUMERO.test(t) && colado(t).length >= 3 && entrada.colada.includes(colado(t)))
     )
     if (!casa) continue
-    // Quem começa com o termo digitado aparece primeiro.
+    // O código digitado inteiro ganha de tudo: em catálogo de código com letra,
+    // "p29" também casa com P290 e P2900, e o Enter leva o primeiro da lista.
+    // Depois, quem começa com o termo digitado.
+    const codigoExato = paraBusca(entrada.produto.codigo) === termoInteiro
     encontrados.push({
       produto: entrada.produto,
-      peso: entrada.chave.startsWith(termos[0]) ? 0 : 1,
+      peso: codigoExato ? -1 : entrada.chave.startsWith(termos[0]) ? 0 : 1,
     })
   }
 
@@ -384,8 +388,15 @@ export function buscarProdutos<T extends Buscavel>(
  */
 export const LIMITE_BUSCA_CAIXA = 200
 
+/**
+ * O código digitado no caixa, só dígitos. Sem nenhum igual, vale o código de
+ * letra e número com esses dígitos: "3029" acha P3029, sem trocar de teclado.
+ * Se P3029 e E3029 existirem, voltam os dois e a tela pede para escolher.
+ */
 export function produtosPorCodigo(catalogo: ProdutoCatalogo[], codigo: string) {
-  return catalogo.filter((produto) => produto.codigo === codigo)
+  const iguais = catalogo.filter((produto) => produto.codigo === codigo)
+  if (iguais.length > 0) return iguais
+  return catalogo.filter((produto) => /^[a-z]+\d+$/i.test(produto.codigo) && produto.codigo.replace(/^[a-z]+/i, "") === codigo)
 }
 
 // ---------------------------------------------------------------------------
