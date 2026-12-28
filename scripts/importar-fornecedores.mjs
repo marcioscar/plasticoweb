@@ -104,10 +104,13 @@ const COL = {
   cidade: cabecalho.indexOf("Cidade"),
   bairro: cabecalho.indexOf("Bairro"),
   documento: cabecalho.findIndex((c) => c.includes("CNPJ")),
-  ultimaCompra: cabecalho.findIndex((c) => c.includes("Ult. Compra")),
+  ultimaCompra: cabecalho.findIndex((c) => /(Ult\.|Última) Compra/.test(c)),
 }
+// Há um layout do relatório sem endereço: a cidade entra vazia, para completar
+// na tela, e quem já existe no banco não perde a que tem.
+const OPCIONAIS = ["cidade", "bairro"]
 for (const [nome, indice] of Object.entries(COL)) {
-  if (indice < 0) {
+  if (indice < 0 && !OPCIONAIS.includes(nome)) {
     console.error(`coluna "${nome}" não encontrada — o layout mudou?`)
     console.error(`  cabeçalho lido: ${cabecalho.join(" | ")}`)
     process.exit(1)
@@ -156,8 +159,8 @@ for (const linha of linhas.slice(1)) {
     razaoSocial,
     // Só guarda a fantasia quando ela acrescenta alguma coisa.
     nomeFantasia: fantasia && fantasia !== razaoSocial ? fantasia : null,
-    cidade: c[COL.cidade].trim(),
-    bairro: c[COL.bairro].trim(),
+    cidade: (c[COL.cidade] ?? "").trim(),
+    bairro: (c[COL.bairro] ?? "").trim(),
     documento,
     tipoPessoa,
     ultimaCompra: data(c[COL.ultimaCompra]),
@@ -212,7 +215,9 @@ let atualizados = 0
 for (const r of registros) {
   const existente = await db.fornecedor.findUnique({ where: { codigo: r.codigo } })
   if (existente) {
-    await db.fornecedor.update({ where: { codigo: r.codigo }, data: r })
+    const mudar = { ...r }
+    for (const campo of OPCIONAIS) if (COL[campo] < 0) delete mudar[campo]
+    await db.fornecedor.update({ where: { codigo: r.codigo }, data: mudar })
     atualizados++
   } else {
     await db.fornecedor.create({ data: r })
