@@ -1,8 +1,13 @@
 /**
- * Importa o cadastro de clientes do sistema antigo (exportação JSON).
+ * Importa o cadastro de clientes do sistema antigo (exportação JSON ou CSV).
  *
  *   node scripts/importar-clientes.mjs dados/clientes.json          # ensaio
  *   node scripts/importar-clientes.mjs dados/clientes.json --gravar # grava
+ *   … --loja=PW   # loja em que o cadastro nasceu, quando o arquivo não diz (CSV)
+ *
+ * O CSV traz a UF, e ela vale mais que a do CEP, que às vezes é digitado errado. O DATABASE_URL tem de vir
+ * do ambiente: cada empresa tem o seu banco, e um .env esquecido gravaria no da
+ * outra.
  *
  * O que o arquivo não traz, e como se resolve:
  *
@@ -45,15 +50,6 @@
 import { readFileSync } from "node:fs"
 import { PrismaClient } from "@prisma/client"
 
-for (const linha of readFileSync(".env", "utf8").split("\n")) {
-  const i = linha.indexOf("=")
-  if (i < 1 || linha.trim().startsWith("#")) continue
-  const chave = linha.slice(0, i).trim()
-  if (process.env[chave] === undefined) {
-    process.env[chave] = linha.slice(i + 1).trim().replace(/^["']|["']$/g, "")
-  }
-}
-
 const [arquivo, ...opcoes] = process.argv.slice(2)
 if (!arquivo) {
   console.error("uso: node scripts/importar-clientes.mjs <clientes.json> [--gravar]")
@@ -61,6 +57,11 @@ if (!arquivo) {
 }
 const gravar = opcoes.includes("--gravar")
 const detalhar = opcoes.includes("--detalhar")
+const loja = opcoes.find((o) => o.startsWith("--loja="))?.slice(7) || null
+if (gravar && !process.env.DATABASE_URL) {
+  console.error("defina DATABASE_URL para gravar")
+  process.exit(1)
+}
 
 const soDigitos = (s) => (s ?? "").replace(/\D/g, "")
 const limpo = (s) => (s ?? "").replace(/\s+/g, " ").trim()
@@ -177,7 +178,44 @@ function numeroEComplemento(numeroBruto, complementoBruto) {
 
 const LOJA_DO_EMITENTE = { 9557: "QI", 9558: "QNE", 9559: "NRT", 9560: "SDS" }
 
-const brutos = JSON.parse(readFileSync(arquivo, "utf8"))
+/** Campos separados por ";", com aspas opcionais e "" dentro delas. */
+function lerCsv(texto) {
+  const linhas = [[""]]
+  let aspas = false
+  for (let i = 0; i < texto.length; i++) {
+    const ch = texto[i]
+    const linha = linhas.at(-1)
+    if (aspas) {
+      if (ch !== '"') linha[linha.length - 1] += ch
+      else if (texto[i + 1] === '"') linha[linha.length - 1] += texto[++i]
+      else aspas = false
+    } else if (ch === '"' && linha.at(-1) === "") aspas = true
+    else if (ch === ";") linha.push("")
+    else if (ch === "\n") linhas.push([""])
+    else if (ch !== "\r") linha[linha.length - 1] += ch
+  }
+  return linhas.filter((l) => l.length > 1)
+}
+
+const COLUNAS = {
+  nu_id_pessoa: "Código", tx_razao_social: "Razão Social*", tx_nm_fantasia: "Fantasia",
+  tx_cnpj_cpf: "CNPJ/CPF", tx_insc_estadual: "I.E", cep: "CEP*", logradouro: "Logradouro*",
+  numero: "Número*", complemento: "Complemento", bairro: "Bairro*", cidade: "Cidade*",
+  uf: "UF*", tx_email: "E-mail", tx_telefone_pessoa: "Telefone",
+}
+
+function lerBrutos() {
+  const texto = readFileSync(arquivo, "utf8").replace(/^\uFEFF/, "")
+  if (!/\.csv$/i.test(arquivo)) return JSON.parse(texto)
+  const [cab, ...linhas] = lerCsv(texto)
+  const colunas = Object.entries(COLUNAS).map(([campo, nome]) => {
+    const i = cab.indexOf(nome)
+    if (i < 0) throw new Error(`coluna "${nome}" não encontrada: ${cab.join(" | ")}`)
+    return [campo, i]
+  })
+  return linhas.map((l) => Object.fromEntries(colunas.map(([campo, i]) => [campo, l[i] ?? ""])))
+}
+const brutos = lerBrutos()
 
 const semDocumento = []
 const cepIncompleto = []
@@ -195,7 +233,7 @@ for (const r of brutos) {
   }
 
   const c = cep(r.cep)
-  const uf = ufDoCep(c)
+  const uf = (/^[A-Z]{2}$/.test(limpo(r.uf)) ? limpo(r.uf) : null) ?? ufDoCep(c)
   if (!uf) semUf.push({ id: r.nu_id_pessoa, nome, cep: r.cep })
   if (c.length !== 8) cepIncompleto.push({ id: r.nu_id_pessoa, nome, cep: c })
 
@@ -229,7 +267,7 @@ for (const r of brutos) {
     inscricaoEstadual: ie ?? null,
     ...contato(r.tx_contato),
     contatoEmail: null,
-    lojaCadastro: LOJA_DO_EMITENTE[parseInt(r.id_empresa_emitente)] ?? null,
+    lojaCadastro: LOJA_DO_EMITENTE[parseInt(r.id_empresa_emitente)] ?? loja,
     // Só para o relatório — não é gravado.
     _id: Number(r.nu_id_pessoa),
   }
