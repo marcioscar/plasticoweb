@@ -108,10 +108,10 @@ if (gravar) {
     idDoGrupo.set(codigo, g.id)
   }
   const agora = new Date()
-  await db.produto.createMany({
-    data: produtos
-      .filter((p) => !existentes.has(p.codigo))
-      .map((p) => ({
+  // O createMany recusa lista vazia no MongoDB, que é o caso de rodar de novo.
+  const novos = produtos.filter((p) => !existentes.has(p.codigo))
+  if (novos.length) await db.produto.createMany({
+    data: novos.map((p) => ({
         codigo: p.codigo,
         descricao: p.descricao,
         unidade: UNIDADE,
@@ -132,7 +132,7 @@ if (gravar) {
   const movimentos = produtos
     .map((p) => ({ p, falta: arredondar(p.saldo - (saldos.get(ids.get(p.codigo)) ?? 0), 3) }))
     .filter((m) => m.falta !== 0)
-  await db.movimentoEstoque.createMany({
+  if (movimentos.length) await db.movimentoEstoque.createMany({
     data: movimentos.map(({ p, falta }) => ({
       produtoId: ids.get(p.codigo),
       loja,
