@@ -227,6 +227,7 @@ import {
   type Parcela,
 } from "~/lib/pdv"
 import { emitirPixDaEntrega, tirarDoArPixDaEntrega } from "~/lib/pix-entrega.server"
+import { MARCA } from "~/lib/marca"
 
 export type CobrancaDaVenda = {
   codigoSolicitacao: string
@@ -483,7 +484,7 @@ async function emitirUmaParcela(
       valor: p.valor,
       vencimento: p.vencimento,
       pagador: cliente,
-      mensagem: `Venda ${venda.loja} ${venda.numero}${sufixo} - BrasSaco Embalagens`,
+      mensagem: `Venda ${venda.loja} ${venda.numero}${sufixo} - ${MARCA.completo}`,
     })
     return emitida.codigoSolicitacao
   } catch (erro) {

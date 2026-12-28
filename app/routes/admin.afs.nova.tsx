@@ -48,9 +48,10 @@ import { ultimoCustoPorProduto } from "~/lib/compras.server"
 import { percentuaisDaOperacao } from "~/lib/precificacao.server"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Lançar AF — BrasSaco" }]
+  return [{ title: `Lançar AF — ${MARCA.nome}` }]
 }
 
 /**

@@ -5,6 +5,7 @@ import { Mail } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 /** O que o botão precisa saber da nota — as duas telas mandam mais que isso. */
 export type NotaParaEmail = {
@@ -88,7 +89,7 @@ export function EmailDaNota({
               />
             </label>
             <p className="text-[11px] text-muted-foreground">
-              Vai o DANFE e o XML da nota, de brassaco@brassaco.com.br.
+              Vai o DANFE e o XML da nota{MARCA.email ? `, de ${MARCA.email}` : ""}.
             </p>
             {ultimo ? <p className="text-[11px] text-muted-foreground">Último: {ultimo}</p> : null}
             {resposta?.ok ? (

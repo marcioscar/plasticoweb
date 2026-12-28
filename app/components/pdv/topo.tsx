@@ -19,6 +19,7 @@ import {
 import { Kbd } from "~/components/ui/kbd"
 import { ehGerente, menusDoTopo, secaoDoMenu, secoesDoPapel } from "~/lib/permissoes"
 import { cn } from "~/lib/utils"
+import { LogoDaMarca } from "~/components/logo-da-marca"
 
 type Props = {
   operador: string
@@ -60,13 +61,7 @@ export function Topo({
         {/* O azul da marca é puro (#0000FF) e desaparece no fundo escuro; a placa
             branca mantém a logo legível nos dois temas. */}
         <span className="hidden rounded-md bg-white px-2 py-1 sm:inline-block">
-          <img
-            src="/logo_bel.svg"
-            alt="BrasSaco Embalagens"
-            className="h-6 w-auto"
-            width={349}
-            height={86}
-          />
+          <LogoDaMarca className="h-6 w-auto" />
         </span>
 
         {/*

@@ -24,9 +24,10 @@ import {
   rotuloDoPapel,
 } from "~/lib/permissoes"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Usuários — BrasSaco" }]
+  return [{ title: `Usuários — ${MARCA.nome}` }]
 }
 
 /** Um ObjectId malformado faz o Prisma lançar, virando 500 em vez de 400. */

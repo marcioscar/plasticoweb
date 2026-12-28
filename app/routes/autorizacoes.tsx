@@ -13,9 +13,10 @@ import { moeda } from "~/lib/moeda"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { useRelogio, useTema } from "~/lib/tema"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Minhas autorizações — BrasSaco" }]
+  return [{ title: `Minhas autorizações — ${MARCA.nome}` }]
 }
 
 /**

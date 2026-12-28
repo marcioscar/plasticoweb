@@ -21,9 +21,11 @@ import {
   lojaParaEntrar,
   usuarioDaSessao,
 } from "~/lib/sessao.server"
+import { LogoDaMarca } from "~/components/logo-da-marca"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Entrar — PDV BrasSaco" }]
+  return [{ title: `Entrar — PDV ${MARCA.nome}` }]
 }
 
 function destinoSeguro(bruto: string | null) {
@@ -104,13 +106,7 @@ export default function Entrar({ loaderData, actionData }: Route.ComponentProps)
     <main className="flex min-h-screen items-center justify-center bg-muted/30 p-6">
       <div className="w-full max-w-sm rounded-xl border border-border bg-card p-7 shadow-lg">
         <span className="mb-6 block w-fit rounded-md bg-white px-2 py-1">
-          <img
-            src="/logo_bel.svg"
-            alt="BrasSaco Embalagens"
-            className="h-7 w-auto"
-            width={349}
-            height={86}
-          />
+          <LogoDaMarca className="h-7 w-auto" />
         </span>
 
         <h1 className="text-base font-semibold">

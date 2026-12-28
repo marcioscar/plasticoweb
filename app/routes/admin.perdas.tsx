@@ -18,9 +18,10 @@ import {
   type PerdaNoTransporte,
   type TransferenciaListada,
 } from "~/lib/transferencias.server"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Perdas no transporte — BrasSaco" }]
+  return [{ title: `Perdas no transporte — ${MARCA.nome}` }]
 }
 
 /**

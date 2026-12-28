@@ -23,9 +23,10 @@ import {
   type Urgencia,
 } from "~/lib/compras"
 import { listarLojas } from "~/lib/lojas.server"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "O que comprar — BrasSaco" }]
+  return [{ title: `O que comprar — ${MARCA.nome}` }]
 }
 
 /**

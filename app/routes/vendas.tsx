@@ -47,11 +47,12 @@ import { useAtalhosDeSecao } from "~/lib/navegacao"
 import { useRelogio, useTema } from "~/lib/tema"
 import { cn } from "~/lib/utils"
 import { enviarNotaPorEmail } from "~/lib/nota-email.server"
+import { MARCA } from "~/lib/marca"
 
 const OBJECT_ID = /^[0-9a-fA-F]{24}$/
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Vendas — BrasSaco" }]
+  return [{ title: `Vendas — ${MARCA.nome}` }]
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

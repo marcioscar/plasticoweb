@@ -18,9 +18,10 @@ import { moeda } from "~/lib/moeda"
 import { enviarNotaPorEmail } from "~/lib/nota-email.server"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Notas emitidas — BrasSaco" }]
+  return [{ title: `Notas emitidas — ${MARCA.nome}` }]
 }
 
 /**

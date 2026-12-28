@@ -39,9 +39,10 @@ import { rotuloDoPagamento } from "~/lib/pdv"
 import { exigirUsuario } from "~/lib/sessao.server"
 import type { HistoricoDoCliente } from "~/routes/cliente.historico"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Clientes — BrasSaco" }]
+  return [{ title: `Clientes — ${MARCA.nome}` }]
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

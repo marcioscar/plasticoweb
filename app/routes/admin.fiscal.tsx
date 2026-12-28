@@ -31,9 +31,10 @@ import {
 } from "~/lib/fiscal.server"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Fiscal — BrasSaco" }]
+  return [{ title: `Fiscal — ${MARCA.nome}` }]
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

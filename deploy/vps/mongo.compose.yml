@@ -1,0 +1,26 @@
+# MongoDB do PDV. Na VPS fica em /opt/pdv/mongo; senhas em /opt/pdv/mongo/.env.
+name: pdv-mongo
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: pdv-mongo
+    restart: unless-stopped
+    # Só 127.0.0.1: porta publicada pelo Docker passa POR FORA do ufw.
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?rode instalar.sh}
+    # Replica set de um nó: o Prisma exige para transações, e a venda é uma.
+    command:
+      ["mongod", "--replSet", "rs0", "--keyFile", "/etc/mongo-keyfile", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.4"]
+    mem_limit: 1g
+    volumes:
+      - dados:/data/db
+      - config:/data/configdb
+      - ./keyfile:/etc/mongo-keyfile:ro
+    logging:
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  dados:
+  config:

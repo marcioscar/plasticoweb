@@ -20,6 +20,7 @@ import { ehGerente } from "~/lib/permissoes"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { useRelogio, useTema } from "~/lib/tema"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 /** Os indicadores do topo, que também abrem a lista do que contam. */
 type FiltroDeSaldo = "semEstoque" | "temEmOutra" | "zeradoNaRede"
@@ -31,7 +32,7 @@ const ROTULO_DO_FILTRO: Record<FiltroDeSaldo, string> = {
 }
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Estoque — BrasSaco" }]
+  return [{ title: `Estoque — ${MARCA.nome}` }]
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

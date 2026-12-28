@@ -43,10 +43,11 @@ import { listarLojas } from "~/lib/lojas.server"
 import { recebidoPorProduto } from "~/lib/pedidos-compra.server"
 import { alterarPrecos, criarProduto, lerProduto, SOMENTE_ATIVOS } from "~/lib/produtos.server"
 import { ultimoCustoPorProduto } from "~/lib/compras.server"
+import { MARCA } from "~/lib/marca"
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const nome = loaderData?.nota?.emitenteNome
-  return [{ title: nome ? `${nome} — Notas de entrada — BrasSaco` : "Notas de entrada — BrasSaco" }]
+  return [{ title: nome ? `${nome} — Notas de entrada — ${MARCA.nome}` : `Notas de entrada — ${MARCA.nome}` }]
 }
 
 /**

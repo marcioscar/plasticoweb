@@ -17,9 +17,10 @@ import {
 import { formatarCpfCnpj } from "~/lib/documento"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Fornecedores — BrasSaco" }]
+  return [{ title: `Fornecedores — ${MARCA.nome}` }]
 }
 
 /**

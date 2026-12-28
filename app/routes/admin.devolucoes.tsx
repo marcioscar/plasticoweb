@@ -10,9 +10,10 @@ import { emitirDaDevolucao } from "~/lib/nota-fiscal.server"
 import { moeda, quantidade as formatarQuantidade } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Devoluções — BrasSaco" }]
+  return [{ title: `Devoluções — ${MARCA.nome}` }]
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

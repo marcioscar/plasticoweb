@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer"
+import { MARCA } from "~/lib/marca"
 
 /**
  * E-mail pela caixa da Hostinger (brassaco@brassaco.com.br), por SMTP.
@@ -48,7 +49,7 @@ export async function enviarEmail(entrada: {
   try {
     const usuario = process.env.SMTP_USUARIO!
     await transportador().sendMail({
-      from: { name: process.env.SMTP_NOME || "BrasSaco Embalagens", address: usuario },
+      from: { name: process.env.SMTP_NOME || MARCA.completo, address: usuario },
       // Resposta do cliente volta para a mesma caixa.
       replyTo: usuario,
       to: entrada.para,

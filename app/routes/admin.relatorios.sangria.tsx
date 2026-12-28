@@ -11,9 +11,10 @@ import { diaAtras, diaDeHoje, diaEmTexto } from "~/lib/dia"
 import { moeda } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Sangrias — BrasSaco" }]
+  return [{ title: `Sangrias — ${MARCA.nome}` }]
 }
 
 const DIA = /^\d{4}-\d{2}-\d{2}$/

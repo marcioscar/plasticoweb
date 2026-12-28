@@ -14,10 +14,11 @@ import { categoriasDeDespesa, gerarDespesas, type LinhaDeDespesa } from "~/lib/d
 import { formatarCpfCnpj } from "~/lib/documento"
 import { moeda, quantidade as formatarQuantidade } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
+import { MARCA } from "~/lib/marca"
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const af = loaderData?.af
-  return [{ title: af ? `AF ${af.numero} — ${af.fornecedorNome} — BrasSaco` : "AF — BrasSaco" }]
+  return [{ title: af ? `AF ${af.numero} — ${af.fornecedorNome} — ${MARCA.nome}` : `AF — ${MARCA.nome}` }]
 }
 
 /**

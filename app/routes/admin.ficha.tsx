@@ -21,9 +21,10 @@ import {
 } from "~/lib/produtos.server"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Ficha de estoque — BrasSaco" }]
+  return [{ title: `Ficha de estoque — ${MARCA.nome}` }]
 }
 
 /**

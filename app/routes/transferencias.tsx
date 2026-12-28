@@ -43,9 +43,10 @@ import { imprimirDocumento } from "~/lib/impressao"
 import { useAtalhosDeSecao } from "~/lib/navegacao"
 import { useRelogio, useTema } from "~/lib/tema"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Transferências — BrasSaco" }]
+  return [{ title: `Transferências — ${MARCA.nome}` }]
 }
 
 /**

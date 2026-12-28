@@ -20,9 +20,10 @@ import { rotuloDoPagamento } from "~/lib/pdv"
 import { ehGerente } from "~/lib/permissoes"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Devolução — BrasSaco" }]
+  return [{ title: `Devolução — ${MARCA.nome}` }]
 }
 
 /**

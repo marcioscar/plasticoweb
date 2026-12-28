@@ -9,12 +9,16 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { MARCA_PADRAO } from "~/lib/marca";
 
-export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-  { rel: "icon", href: "/icon.png", type: "image/png" },
-  { rel: "apple-touch-icon", href: "/logo.png" },
-];
+export const links: Route.LinksFunction = () =>
+  MARCA_PADRAO
+    ? [
+        { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+        { rel: "icon", href: "/icon.png", type: "image/png" },
+        { rel: "apple-touch-icon", href: "/logo.png" },
+      ]
+    : [];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (

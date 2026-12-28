@@ -34,9 +34,10 @@ import {
 import { sefazConfigurado, type ResultadoConsultaChave } from "~/lib/sefaz.server"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Notas de entrada — BrasSaco" }]
+  return [{ title: `Notas de entrada — ${MARCA.nome}` }]
 }
 
 /**

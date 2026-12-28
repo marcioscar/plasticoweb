@@ -22,9 +22,10 @@ import {
 import { moeda } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Autorizações — BrasSaco" }]
+  return [{ title: `Autorizações — ${MARCA.nome}` }]
 }
 
 /**

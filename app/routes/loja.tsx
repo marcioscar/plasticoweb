@@ -11,9 +11,11 @@ import { cookieDaLojaDaMaquina, lojaDaMaquina } from "~/lib/maquina.server"
 import { ACOES_DE_GERENTE, ehGerente } from "~/lib/permissoes"
 import { conferirGerente, definirLojaDaSessao, usuarioDaSessao } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { LogoDaMarca } from "~/components/logo-da-marca"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Escolher a loja — PDV BrasSaco" }]
+  return [{ title: `Escolher a loja — PDV ${MARCA.nome}` }]
 }
 
 function destinoSeguro(bruto: string | null) {
@@ -156,13 +158,7 @@ export default function EscolherLoja({ loaderData, actionData }: Route.Component
     <main className="flex min-h-screen items-center justify-center bg-muted/30 p-6">
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-7 shadow-lg">
         <span className="mb-6 block w-fit rounded-md bg-white px-2 py-1">
-          <img
-            src="/logo_bel.svg"
-            alt="BrasSaco Embalagens"
-            className="h-7 w-auto"
-            width={349}
-            height={86}
-          />
+          <LogoDaMarca className="h-7 w-auto" />
         </span>
 
         <h1 className="flex items-center gap-2 text-base font-semibold">

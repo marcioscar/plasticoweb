@@ -1,0 +1,26 @@
+[Unit]
+Description=PDV (React Router SSR)
+After=network.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pdv/atual
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3001
+# "Hoje" no fechamento de caixa e nos relatórios é o dia de Brasília.
+Environment=TZ=America/Sao_Paulo
+EnvironmentFile=/opt/pdv/pdv.env
+ExecStart=/opt/pdv/atual/node_modules/.bin/react-router-serve ./build/server/index.js
+Restart=on-failure
+RestartSec=3
+User=pdv
+Group=pdv
+MemoryMax=900M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -23,9 +23,10 @@ import { listarLojas } from "~/lib/lojas.server"
 import { ehGerente } from "~/lib/permissoes"
 import { exigirGerente, exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Inadimplentes — BrasSaco" }]
+  return [{ title: `Inadimplentes — ${MARCA.nome}` }]
 }
 
 /**

@@ -14,9 +14,10 @@ import { listarLojas } from "~/lib/lojas.server"
 import { moeda } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "AFs de compra — BrasSaco" }]
+  return [{ title: `AFs de compra — ${MARCA.nome}` }]
 }
 
 /**

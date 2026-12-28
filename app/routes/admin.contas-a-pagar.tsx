@@ -21,9 +21,10 @@ import { listarLojas } from "~/lib/lojas.server"
 import { moeda } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Contas a pagar — BrasSaco" }]
+  return [{ title: `Contas a pagar — ${MARCA.nome}` }]
 }
 
 /**

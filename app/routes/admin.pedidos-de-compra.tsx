@@ -28,9 +28,10 @@ import { pedidosComNotaDisponivel } from "~/lib/conciliacao.server"
 import { ACOES_DE_GERENTE, ehGerente, podeVerPedidosDeCompra } from "~/lib/permissoes"
 import { exigirGerente, exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Pedidos de compra — BrasSaco" }]
+  return [{ title: `Pedidos de compra — ${MARCA.nome}` }]
 }
 
 /**

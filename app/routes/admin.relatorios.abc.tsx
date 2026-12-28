@@ -12,9 +12,10 @@ import { listarLojas } from "~/lib/lojas.server"
 import { moeda, quantidade as formatarQuantidade } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Curva ABC — BrasSaco" }]
+  return [{ title: `Curva ABC — ${MARCA.nome}` }]
 }
 
 /**

@@ -33,6 +33,7 @@ import {
 } from "~/lib/pdv"
 import { focoEmMenu } from "~/lib/foco"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 const OBJECT_ID = /^[0-9a-fA-F]{24}$/
 
@@ -43,7 +44,7 @@ function quantidadeNoFormato(valor: number, fracionado: boolean | undefined) {
 }
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Entradas e inventário — BrasSaco" }]
+  return [{ title: `Entradas e inventário — ${MARCA.nome}` }]
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

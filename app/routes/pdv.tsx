@@ -112,6 +112,7 @@ import {
   type ItemVenda,
   type ProdutoCatalogo,
 } from "~/lib/pdv"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
   return [
@@ -678,7 +679,7 @@ export async function action({ request }: Route.ActionArgs) {
         txid: novoTxid(),
         valor: valorDoPix,
         expiracaoSegundos: 900,
-        solicitacao: `${eu.loja} caixa ${CAIXA} - BrasSaco Embalagens`,
+        solicitacao: `${eu.loja} caixa ${CAIXA} - ${MARCA.completo}`,
       })
 
       /*

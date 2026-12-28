@@ -19,9 +19,10 @@ import { emailConfigurado } from "~/lib/email.server"
 import { db } from "~/lib/db.server"
 import { moeda } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Envio ao contador — BrasSaco" }]
+  return [{ title: `Envio ao contador — ${MARCA.nome}` }]
 }
 
 /**
@@ -166,7 +167,7 @@ export default function Contador({ loaderData }: Route.ComponentProps) {
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         Vão só notas autorizadas pela SEFAZ, em produção — recusada, com erro, processando ou de
-        teste nunca entram. O e-mail sai de brassaco@brassaco.com.br com o ZIP e os totais.
+        teste nunca entram. O e-mail sai{MARCA.email ? ` de ${MARCA.email}` : ""} com o ZIP e os totais.
       </p>
       {!podeEnviar ? (
         <p className="mt-2 text-xs font-medium text-destructive">

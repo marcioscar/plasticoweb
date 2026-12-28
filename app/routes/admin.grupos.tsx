@@ -17,9 +17,10 @@ import {
 } from "~/lib/grupos.server"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Grupos de produto — BrasSaco" }]
+  return [{ title: `Grupos de produto — ${MARCA.nome}` }]
 }
 
 /**

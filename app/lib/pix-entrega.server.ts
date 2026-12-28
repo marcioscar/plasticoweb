@@ -13,6 +13,7 @@ import {
   type PixComVencimento,
 } from "~/lib/pix.server"
 import { arredondar } from "~/lib/moeda"
+import { MARCA } from "~/lib/marca"
 
 /**
  * O Pix na entrega: a venda fecha no balcão e o dinheiro fica a receber numa
@@ -105,7 +106,7 @@ export async function emitirPixDaEntrega(vendaId: string): Promise<CobrancaDaVen
       documento.length === 11
         ? { nome: venda.clienteNome.slice(0, 200), cpf: documento }
         : { nome: venda.clienteNome.slice(0, 200), cnpj: documento },
-    solicitacao: `Venda ${venda.numero} ${venda.loja} - BrasSaco Embalagens`,
+    solicitacao: `Venda ${venda.numero} ${venda.loja} - ${MARCA.completo}`,
   })
 
   const gravada = await db.cobranca.create({

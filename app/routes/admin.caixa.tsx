@@ -14,13 +14,14 @@ import { rotuloDoPagamento, temDinheiro } from "~/lib/pdv"
 import { ehGerente } from "~/lib/permissoes"
 import { exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta({ loaderData }: Route.MetaArgs) {
   return [
     {
       title: loaderData
-        ? `Caixa ${loaderData.fechamento.loja} · ${diaEmTexto(loaderData.fechamento.dia)} — BrasSaco`
-        : "Caixa — BrasSaco",
+        ? `Caixa ${loaderData.fechamento.loja} · ${diaEmTexto(loaderData.fechamento.dia)} — ${MARCA.nome}`
+        : `Caixa — ${MARCA.nome}`,
     },
   ]
 }

@@ -15,9 +15,10 @@ import { imprimirDocumento } from "~/lib/impressao"
 import { quantidade as formatarQuantidade } from "~/lib/moeda"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Estoque negativo — BrasSaco" }]
+  return [{ title: `Estoque negativo — ${MARCA.nome}` }]
 }
 
 /**

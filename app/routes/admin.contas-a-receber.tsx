@@ -37,9 +37,10 @@ import {
 } from "~/lib/recebiveis.server"
 import { exigirGerente } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Contas a receber — BrasSaco" }]
+  return [{ title: `Contas a receber — ${MARCA.nome}` }]
 }
 
 /**

@@ -30,9 +30,10 @@ import {
   type VendaConsultada,
 } from "~/lib/vendas.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Vendas da rede — BrasSaco" }]
+  return [{ title: `Vendas da rede — ${MARCA.nome}` }]
 }
 
 /**

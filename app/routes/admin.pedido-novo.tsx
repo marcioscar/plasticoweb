@@ -34,9 +34,10 @@ import {
 import { SOMENTE_ATIVOS } from "~/lib/produtos.server"
 import { criarPedido, catalogoDoFornecedor, type ItemDoFornecedor } from "~/lib/pedidos-compra.server"
 import { DIAS_DE_ENTREGA, ROTULOS_DE_URGENCIA, type Urgencia } from "~/lib/compras"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Novo pedido — BrasSaco" }]
+  return [{ title: `Novo pedido — ${MARCA.nome}` }]
 }
 
 /**

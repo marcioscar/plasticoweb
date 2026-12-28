@@ -16,9 +16,10 @@ import { moeda } from "~/lib/moeda"
 import { ehGerente } from "~/lib/permissoes"
 import { exigirGerente, exigirUsuario } from "~/lib/sessao.server"
 import { cn } from "~/lib/utils"
+import { MARCA } from "~/lib/marca"
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: "Fechamentos de caixa — BrasSaco" }]
+  return [{ title: `Fechamentos de caixa — ${MARCA.nome}` }]
 }
 
 /** Quanto para trás procurar dia que ninguém fechou. Um mês cobre o esquecido
