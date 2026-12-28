@@ -4,6 +4,7 @@
  *
  *   node scripts/importar-produtos.mjs <fat153.json> <stq041.csv> <LOJA>          # ensaio
  *   node scripts/importar-produtos.mjs <fat153.json> <stq041.csv> <LOJA> --gravar # grava
+ *   … --gravar --so-ncm   # só preenche o NCM de quem está sem; não toca em saldo
  *
  * - **Quem entra:** com saldo positivo, ou vendido no ano mais recente do
  *   arquivo. O resto é cadastro parado e só encheria a busca do caixa.
@@ -26,6 +27,7 @@ if (!loja || !process.env.DATABASE_URL) {
   process.exit(1)
 }
 const gravar = opcoes.includes("--gravar")
+const soNcm = opcoes.includes("--so-ncm")
 const UNIDADE = "UN"
 
 const ler = (f) => readFileSync(f, "utf8").replace(/^\uFEFF/, "")
@@ -43,6 +45,9 @@ const col = (nome) => {
   return i
 }
 const C = { cod: col("Cód. Produto"), qtd: col("Quantidade"), custo: col("Vr. Custo"), venda: col("Vr. Venda") }
+/** O stq041 só traz o NCM quando a coluna foi marcada na exportação. */
+const colNcm = cab.indexOf("Ncm")
+if (soNcm && colNcm < 0) throw new Error("o arquivo de estoque não tem a coluna Ncm")
 const estoque = new Map(linhas.map((l) => [l[C.cod].trim().replace(/^0+/, ""), l]))
 
 const lista = JSON.parse(ler(arqProdutos))
@@ -63,6 +68,7 @@ for (const p of lista) {
     grupo,
     nomeDoGrupo,
     saldo,
+    ncm: colNcm >= 0 && /^\d{8}$/.test(e[colNcm].trim()) ? e[colNcm].trim() : null,
   })
 }
 
@@ -99,9 +105,19 @@ console.log(`grupos .................. ${grupos.size}`)
 console.log(`vendem fracionado ....... ${produtos.filter((p) => p.fracionado).length}`)
 console.log(`grupos fracionados ...... ${[...gruposFracionados].map((g) => grupos.get(g)).join(", ")}`)
 console.log(`sem preço (desativados) . ${semPreco.map((p) => p.codigo).join(", ")}`)
+console.log(`com NCM ................. ${produtos.filter((p) => p.ncm).length}`)
 console.log(`sem custo ............... ${produtos.filter((p) => !p.custo).length}`)
 
-if (gravar) {
+if (gravar && soNcm) {
+  let preenchidos = 0
+  for (const p of produtos) {
+    const e = existentes.get(p.codigo)
+    if (!e || e.ncm || !p.ncm) continue
+    await db.produto.update({ where: { id: e.id }, data: { ncm: p.ncm } })
+    preenchidos++
+  }
+  console.log(`\nGRAVADO: NCM de ${preenchidos} produtos`)
+} else if (gravar) {
   const idDoGrupo = new Map()
   for (const [codigo, nome] of grupos) {
     const g = await db.grupoDeProduto.upsert({ where: { codigo }, update: {}, create: { codigo, nome } })
@@ -119,6 +135,7 @@ if (gravar) {
         ativo: p.preco > 0,
         vendeFracionado: p.fracionado,
         grupoId: idDoGrupo.get(p.grupo),
+        ncm: p.ncm,
         ...(p.custo > 0 ? { custo: p.custo, custoEm: agora } : {}),
       })),
   })
